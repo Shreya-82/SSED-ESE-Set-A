@@ -10,7 +10,7 @@ Current Phase: Phase 13 — Final Audit and GitHub Submission (COMPLETE)
 |---|---|---|
 | 0 | Repository and Environment Inspection | COMPLETE |
 | 1 | Application Analysis and Functionality | COMPLETE |
-| 2 | Docker Containerization | PARTIAL |
+| 2 | Docker Containerization | COMPLETE |
 | 3 | Kubernetes Foundation | COMPLETE |
 | 4 | Kubernetes Deployments and Services | COMPLETE |
 | 5 | Q1 End-to-End Verification | COMPLETE |
@@ -642,9 +642,14 @@ Proceeded to Phase 13 upon user `continue` command.
 COMPLETE (Audit, PR description, and local Git commits prepared; see push/PR notes in Phase 13 report).
 
 ### 1. Final Marks Audit Summary
-- **Q1 (50 Marks):** `47 / 50` verified (`-2` pending `shreyamittal28/bookstore-backend:v1` Docker Hub push timeout on base layer `25ad975b7712`; `-1` pending manual Pull Request creation).
+- **Q1 (50 Marks):** `49 / 50` verified (`-1` pending manual Pull Request creation).
 - **Q2 (50 Marks):** `49 / 50` verified (`-1` pending optional manual authenticated Grafana UI screenshots; all metrics, Prometheus, 3 PromQL queries, 4-panel dashboard JSON, and live 2m firing/recovery alert lifecycle verified via API/CLI).
-- **Overall Verified Score:** `96 / 100` (`96%`).
+- **Overall Verified Score:** `98 / 100` (`98%`).
+
+### 2. Backend Docker Hub Push Update (Verified)
+- `docker login` confirmed authenticated as `shreyamittal28` via `docker-credential-desktop`.
+- `docker push shreyamittal28/bookstore-backend:v1` succeeded (`v1: digest: sha256:f3eaeb2ceb7a8bac7b089ffc0d5fe50bfaf0e3391d1896321343b014cdc03a48 size: 856`).
+- `docker manifest inspect shreyamittal28/bookstore-backend:v1` verified `linux/amd64` manifest (`sha256:a03b86f1fa5f5c0e53f9954cf316e7d1c0aa0036e6493f9ac0047319e8b6c93d`) alongside `shreyamittal28/bookstore-frontend:v1` (`sha256:f55200199e57f28604c7dfec66194981dab7c7263a1ba80d3cbaa6c7c40510f3`).
 
 ### 2. Files Created
 - `evidence/pr-description.md`

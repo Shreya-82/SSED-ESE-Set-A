@@ -100,12 +100,12 @@ Verified directly on live Deployments (`kubectl get deployments -n bookstore -o 
 
 - **Local Docker Images (`docker image ls "shreyamittal28/*"`):**
   - `shreyamittal28/bookstore-frontend:v1` (`490f0b40fdb1`, `73.9MB` disk / `21MB` content)
-  - `shreyamittal28/bookstore-backend:v1` (`bde16f8bd301`, `268MB` disk / `66.2MB` content) — loaded in Minikube (`minikube image load`).
+  - `shreyamittal28/bookstore-backend:v1` (`f3eaeb2ceb7a`, `268MB` disk / `66.2MB` content) — loaded in Minikube (`minikube image load`).
 - **Docker Hub Manifest Inspection:**
   - `shreyamittal28/bookstore-frontend:v1`: **Verified on Docker Hub** (`sha256:f55200199e57f28604c7dfec66194981dab7c7263a1ba80d3cbaa6c7c40510f3`).
-  - `shreyamittal28/bookstore-backend:v1`: **Pending push** (`no such manifest: docker.io/shreyamittal28/bookstore-backend:v1` — 10 of 11 layers uploaded earlier, blocked on 163MB base layer `25ad975b7712` by `net/http: timeout awaiting response headers`).
+  - `shreyamittal28/bookstore-backend:v1`: **Verified on Docker Hub** (index digest `sha256:f3eaeb2ceb7a8bac7b089ffc0d5fe50bfaf0e3391d1896321343b014cdc03a48`, `linux/amd64` manifest digest `sha256:a03b86f1fa5f5c0e53f9954cf316e7d1c0aa0036e6493f9ac0047319e8b6c93d`).
 
-**Result:** **PARTIAL** (Frontend verified in Docker Hub; backend verified locally & in Minikube, Docker Hub push pending network resolution)
+**Result:** **PASS** (Both `bookstore-frontend:v1` and `bookstore-backend:v1` pushed and manifest-verified on Docker Hub)
 
 ---
 
@@ -114,7 +114,7 @@ Verified directly on live Deployments (`kubectl get deployments -n bookstore -o 
 | Requirement | Max Marks | Verified Status | Marks Supported by Current Evidence | Notes |
 |---|---:|---|---:|---|
 | Frontend and backend Dockerfiles/builds | 6 | PASS | 6 | Multi-stage unprivileged Nginx frontend & Alpine non-root backend built and tested |
-| Image tagging and registry push | 4 | PARTIAL | 2 | Frontend pushed & manifest-verified; backend built/tagged & loaded in Minikube, Docker Hub push pending timeout fix |
+| Image tagging and registry push | 4 | PASS | 4 | Both `bookstore-frontend:v1` and `bookstore-backend:v1` pushed & manifest-verified on Docker Hub |
 | Namespace, Deployments and Services | 10 | PASS | 10 | `bookstore` namespace, 3 Deployments, 2 ClusterIP Services, 1 NodePort Service all healthy |
 | ConfigMap and Secret | 4 | PASS | 4 | `bookstore-config` & gitignored `.env.k8s` -> `bookstore-db-secret` verified |
 | PostgreSQL PVC and persistence | 4 | PASS | 4 | `postgres-pvc` Bound; orders survived PostgreSQL Pod deletion/restart |
@@ -122,4 +122,4 @@ Verified directly on live Deployments (`kubectl get deployments -n bookstore -o 
 | Resource requests/limits and health probes | 4 | PASS | 4 | CPU/memory requests/limits on all 3 Deployments; `/health` & `pg_isready` probes verified |
 | Demonstration and evidence | 4 | PASS | 4 | Live `kubectl`, API, PostgreSQL persistence outputs + `frontend-catalogue.png` saved in `evidence/` |
 | Documentation and submission quality | 4 | PARTIAL | 3 | Comprehensive `README.md`, clean Git repo, and PR description ready (PR creation pending user browser/GitHub step) |
-| **Total (Currently Verified)** | **50** | — | **47 / 50** | Remaining 3 marks: backend Docker Hub push (`2` marks) + PR creation (`1` mark) |
+| **Total (Currently Verified)** | **50** | — | **49 / 50** | Remaining 1 mark: PR creation (`1` mark) |

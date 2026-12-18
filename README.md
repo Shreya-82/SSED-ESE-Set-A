@@ -148,8 +148,8 @@ docker build -t shreyamittal28/bookstore-frontend:v1 ./frontend
 
 ## 9. Registry Information
 - **Docker Hub Account:** `shreyamittal28`
-- **Frontend Image (Pushed & Verified):** `docker.io/shreyamittal28/bookstore-frontend:v1` (`sha256:f55200199e57f28604c7dfec66194981dab7c7263a1ba80d3cbaa6c7c40510f3`)
-- **Backend Image:** `docker.io/shreyamittal28/bookstore-backend:v1` (built locally and loaded into Minikube via `minikube image load`; remote push of the 163 MB `node:22-alpine` base layer can be retried with `docker push shreyamittal28/bookstore-backend:v1` when network upload to `registry-1.docker.io` permits).
+- **Frontend Image (Pushed & Verified):** `docker.io/shreyamittal28/bookstore-frontend:v1` (manifest digest: `sha256:f55200199e57f28604c7dfec66194981dab7c7263a1ba80d3cbaa6c7c40510f3`)
+- **Backend Image (Pushed & Verified):** `docker.io/shreyamittal28/bookstore-backend:v1` (index digest: `sha256:f3eaeb2ceb7a8bac7b089ffc0d5fe50bfaf0e3391d1896321343b014cdc03a48`, `linux/amd64` manifest digest: `sha256:a03b86f1fa5f5c0e53f9954cf316e7d1c0aa0036e6493f9ac0047319e8b6c93d`)
 
 Load local images into Minikube:
 ```bash

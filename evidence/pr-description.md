@@ -17,7 +17,7 @@
 ### 1. Application & Docker Implementation (Q1)
 - Completed PostgreSQL persistence (`orders` and `order_items` tables, `GET /api/orders`, transactional `POST /api/orders`, `GET /api/books/:id`, DB-backed `GET /health`, and `pg.Pool` error handling) in `backend/src/server.js`.
 - Enhanced React frontend (`frontend/src/main.jsx`, `frontend/src/style.css`, `frontend/nginx.conf`, `frontend/vite.config.js`) with book details view, loading/error banners, order history list, and Kubernetes-ready relative `/api` reverse-proxy routing.
-- Built multi-stage non-root frontend image (`shreyamittal28/bookstore-frontend:v1`, `node:22-alpine` -> `nginxinc/nginx-unprivileged:1.27-alpine`, pushed & manifest-verified on Docker Hub) and non-root Alpine backend image (`shreyamittal28/bookstore-backend:v1`, `node:22-alpine`, loaded in Minikube).
+- Built multi-stage non-root frontend image (`shreyamittal28/bookstore-frontend:v1`, `node:22-alpine` -> `nginxinc/nginx-unprivileged:1.27-alpine`, pushed & manifest-verified on Docker Hub) and non-root Alpine backend image (`shreyamittal28/bookstore-backend:v1`, `node:22-alpine`, pushed & manifest-verified on Docker Hub at `sha256:f3eaeb2ceb7a8bac7b089ffc0d5fe50bfaf0e3391d1896321343b014cdc03a48`).
 
 ### 2. Kubernetes Deployment (Q1)
 - Created `k8s/` manifests for Namespace (`bookstore`), ConfigMap (`bookstore-config`), gitignored Secret setup (`k8s/secret.env.example`), PersistentVolumeClaim (`postgres-pvc`, `1Gi`, `standard`), Deployments & ClusterIP Services (`postgres`, `backend`), and Frontend `NodePort` (`80:30085`).
